@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Hub - Sign Up</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <a href="index.html">
+                <img src="/logo/face-slightly-smiling.svg" alt="Club Hub Logo">
+                <h1>Club Hub</h1>
+            </a>
+        </div>
+
+        <nav class="navbar-desktop">
+            <a class="navbar-item" href="clubs.html">Clubs</a>
+            <a class="navbar-item" href="about.html">About</a>
+            <a class="navbar-item" href="signup.html">Sign Up</a>
+        </nav>
+
+        <button class="hamburger" aria-label="Open navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <dialog class="mobile-menu"> 
+            <button class="close-menu" aria-label="Close navigation">X</button>
+            <nav class="navbar-mobile">
+                <a class="navbar-item" href="clubs.html">Clubs</a>
+                <a class="navbar-item" href="about.html">About</a>
+                <a class="navbar-item" href="signup.html">Sign Up</a>
+            </nav>
+        </dialog>
+    </header>
+
+    <main class="signup-main">
+        <h1>Sign Up</h1>
+        <p>Provide your email* and interested clubs below. We'll send you an email.</p>
+
+        <form id="signup-form">
+            <div class="info">
+                    <label for="name">Your Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email" placeholder="Email Address" required>
+
+                    <label for="phone">Phone Number:</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Phone Number" required>
+            </div>
+            
+            <fieldset class="club-select">
+                <legend>Select Your Clubs!</legend>
+                <div class="leftset">
+                    <div class="checkbox">
+                        <input type="checkbox" id="creative-writing" name="clubs" value="Creative Writing">
+                        <label for="creative-writing">Creative Writing</label>
+                    </div>
+                    <div class="checkbox">
+                        <input type="checkbox" id="gaming" name="clubs" value="Gaming">
+                        <label for="gaming">Gaming</label>
+                    </div>
+                    <div class="checkbox">
+                        <input type="checkbox" id="crochet" name="clubs" value="Crochet">
+                        <label for="crochet">Crochet</label>
+                    </div>
+                </div>
+
+                <div class="rightset">
+                    <div class="checkbox">
+                        <input type="checkbox" id="coding" name="clubs" value="Coding">
+                        <label for="coding">Coding</label>
+                    </div>
+
+                    <div class="checkbox">
+                        <input type="checkbox" id="book-club" name="clubs" value="Book Club">
+                        <label for="book-club">Book Club</label>
+                    </div>
+
+                    <div class="checkbox">
+                        <input type="checkbox" id="music-appreciation" name="clubs" value="Music Appreciation">
+                        <label for="music-appreciation">Music Appreciation</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <button type="submit" class="p-button">Sign Up</button>
+            <p id="form-status"></p>
+        </form>
+
+        <p class="ps"> *Data will be collected. You will not receive an email. Purely for demonstration purposes.</p>
+    </main>
+
+    <footer>
+        <img src="/logo/face-slightly-smiling.svg" alt="Club Hub Logo">
+        <p>&copy; Jada Walker - JA5</p>
+        <p>
+            <a href="https://youtu.be/dQw4w9WgXcQ?si=5fjLYMnmSs0PHS_M" target="_blank" rel="noopener noreferrer">Contact</a>
+        </p>
+        <p>2026</p>
+    </footer>
+
+        <!--noopener noreferrer helps with web security-->
+
+    <!--script-->
+    <script src="/javascript/navbar.js"></script>
+    <script src="/javascript/signup.js"></script>
+
+    <!--signup script-->
+    <script>
+    const form = document.getElementById("signup-form");
+    const status = document.getElementById("form-status");
+    
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+    
+        status.innerText = "Loading...";
+    
+        const data = new FormData(form);
+        const clubs = data.getAll('clubs');
+        data.set("clubs", clubs.join(", "));
+        
+        // Your Google Script URL
+        const action = "https://script.google.com/macros/s/AKfycbzXUH21z-tluA-VRg7ccAQxhwzI2odII_RZ6mpaLMM67xkxG4UIa11Ulg8VRBdxuwd2ZA/exec";
+    
+        fetch(action, {
+        method: "POST",
+        body: data,
+        mode: "no-cors", 
+        })
+        .then(() => {
+        
+            status.innerText = "Data Received Successfully!";
+            form.reset();
+        })
+        .catch((error) => {
+            status.innerText = "Oops! There was a problem.";
+            console.error("Error:", error);
+        });
+    });
+    </script>
+</body>
+</html>
